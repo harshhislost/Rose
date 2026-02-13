@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rose Day - For My Veronica 🌹</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond&family=Italiana&family=Philosopher:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+--deep-rose:#c44569;
+--soft-pink:#ffe5ec;
+--cream:#fff5f7;
+--gold:#d4af37;
+}
+
+body{
+font-family:'Cormorant Garamond',serif;
+background:linear-gradient(135deg,var(--cream),var(--soft-pink));
+min-height:100vh;
+overflow-x:hidden;
+}
+
+/* Falling roses */
+.rose-container{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+z-index:1;
+}
+
+.falling-rose{
+position:absolute;
+font-size:24px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-100px);opacity:0;}
+10%{opacity:1;}
+100%{transform:translateY(100vh) rotate(360deg);opacity:0;}
+}
+
+/* Content */
+.content{
+max-width:900px;
+margin:auto;
+padding:60px 20px;
+position:relative;
+z-index:2;
+}
+
+/* Header */
+.header{text-align:center;margin-bottom:60px;}
+.header h1{
+font-family:'Italiana',serif;
+font-size:4em;
+color:var(--deep-rose);
+}
+
+/* Interactive Rose */
+.interactive-section{text-align:center;margin:40px 0;}
+
+.big-rose{
+font-size:120px;
+cursor:pointer;
+transition:.3s;
+}
+
+.big-rose:hover{
+transform:scale(1.1);
+}
+
+/* Tap bloom animation */
+.big-rose.clicked{
+animation:bloom 0.8s ease-out;
+}
+
+@keyframes bloom{
+0%,100%{transform:scale(1) rotate(0deg);}
+25%{transform:scale(1.3) rotate(-10deg);}
+50%{transform:scale(1.25) rotate(10deg);}
+75%{transform:scale(1.3) rotate(-5deg);}
+}
+
+/* Message */
+.message-frame{
+background:white;
+border:3px solid var(--gold);
+border-radius:20px;
+padding:40px;
+margin:40px auto;
+max-width:700px;
+opacity:0;
+transform:translateY(20px);
+transition:.6s;
+}
+
+.message-frame.visible{
+opacity:1;
+transform:translateY(0);
+}
+
+.hidden{display:none;}
+
+.message-text{
+text-align:center;
+font-size:1.3em;
+line-height:1.8;
+}
+
+/* Media Section */
+.photo-section{text-align:center;margin:60px 0;}
+
+.photo-section h2{
+font-family:'Italiana',serif;
+font-size:2.5em;
+color:var(--deep-rose);
+margin-bottom:20px;
+}
+
+/* Media box size control */
+.media-box{
+width:100%;
+max-width:600px;
+aspect-ratio:7 / 6; /* change ratio here if needed */
+margin:20px auto;
+border-radius:15px;
+overflow:hidden;
+background:black;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* Vertical video support */
+.media-box.video{
+aspect-ratio:1 / 1;
+}
+
+.media-box img,
+.media-box video{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+/* Poem */
+.poem-section{
+display:flex;
+justify-content:center;
+margin:100px 0;
+}
+
+.rose-petal{
+width:260px;
+height:330px;
+background:linear-gradient(135deg,#ff6b9d,#ffaac5);
+border-radius:50% 50% 50% 0;
+transform:rotate(-45deg);
+position:relative;
+}
+
+.poem-text{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) rotate(45deg);
+color:white;
+width:85%;
+text-align:center;
+}
+
+.poem-title{
+font-weight:bold;
+margin-bottom:10px;
+text-decoration:underline;
+}
+
+/* Responsive */
+@media(max-width:768px){
+.header h1{font-size:2.5em;}
+.big-rose{font-size:80px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Falling roses -->
+<div class="rose-container" id="roseContainer"></div>
+
+<div class="content">
+
+<div class="header">
+<h1>Rose Day</h1>
+<p>For My Beautiful Veronica 💕</p>
+</div>
+
+<!-- Interactive Rose -->
+<div class="interactive-section">
+<div class="big-rose" id="bigRose">🌹</div>
+<p>Tap the rose to reveal a message</p>
+</div>
+
+<!-- Message -->
+<div class="message-frame hidden" id="messageFrame">
+<p class="message-text">
+<strong>Tumhe pyar du, I love you. If it's the rose day, it surely begins with u baby caz everyday is a rose day.<br><br>      
+            I wish I could gift u a garden of roses. I would love to water them and grow them so that they will grow for u, bloom for u.<br><br>      
+            I would shower you with roses and make a beautiful place for u where there are just flowers. U are one of them, u are my flower, my beautiful babyy. 🌹💕      
+</p>
+</div>
+
+<!-- Media Section -->
+<div class="photo-section">
+<h2>Take my love</h2>
+
+<div class="media-box">
+<img src="gulabi.jpg">
+</div>
+
+<div class="media-box video">
+<video controls autoplay muted loop>
+<source src="roseday1.mp4" type="video/mp4">
+</video>
+</div>
+
+<div class="media-box">
+<img src="roseday2.jpg">
+</div>
+
+</div>
+
+   <!-- Poem Section with Rose Petal -->      
+    <div class="poem-section">      
+        <div class="rose-petal-container">      
+            <div class="rose-petal">      
+                <div class="poem-text">      
+                    <div class="poem-title">Tum hi mera gulaab</div>      
+                    <div>      
+                        Tum hi mera gulaab, tum hi mera sab<br>      
+                        Tumhe hi me dekhu aur niharu tumhe,<br>      
+                        jaan se bhi jyada chahu me tumhe<br><br>      
+                        Tum hi wo gulaab jo hai pyar ka pratik<br>      
+                        Tum hi wo gulaab jo dur kare har takleef<br><br>      
+                        Tumhe dekhe na bhare mann,<br>      
+                        na utare meri pyar ki holi ka ye rang<br><br>      
+                        Tum hi mera gulaab, tum hi mera sab     
+                    </div>      
+                </div>      
+            </div>      
+            <div class="rose-stem"></div>      
+        </div>      
+</div>
+
+<script>
+/* Falling roses */
+const roseContainer=document.getElementById('roseContainer');
+const emojis=['🌹','🌺','💐'];
+
+function createRose(){
+const r=document.createElement('div');
+r.className='falling-rose';
+r.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+r.style.left=Math.random()*100+'%';
+r.style.animationDuration=(Math.random()*5+8)+'s';
+roseContainer.appendChild(r);
+setTimeout(()=>r.remove(),12000);
+}
+
+for(let i=0;i<15;i++)createRose();
+setInterval(createRose,1500);
+
+/* Rose click */
+const rose=document.getElementById('bigRose');
+const frame=document.getElementById('messageFrame');
+let show=false;
+
+rose.onclick=()=>{
+rose.classList.add("clicked");
+setTimeout(()=>rose.classList.remove("clicked"),800);
+
+if(!show){
+frame.classList.remove('hidden');
+setTimeout(()=>frame.classList.add('visible'),10);
+show=true;
+}else{
+frame.classList.remove('visible');
+setTimeout(()=>frame.classList.add('hidden'),600);
+show=false;
+}
+};
+</script>
+
+</body>
+</html>
